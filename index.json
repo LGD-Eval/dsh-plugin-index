@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "title": { "en": "LGD DSH plugins", "zh": "LGD DSH 插件" },
+  "description": {
+    "en": "First-party plugins from the LGD / UIBC lines: trust, evidence receipts, verification. Read-only honesty; no certifications.",
+    "zh": "LGD / UIBC 第一方 DSH 插件：信任、证据回执、验证。只读诚实；不做认证。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-lgd-trust",
+      "title": { "en": "LGD trust panel", "zh": "LGD 信任面板" },
+      "description": {
+        "en": "Read-only panel over an evidence-graded evaluation snapshot: coverage, E0–E4 grades, NV counts and staleness. It displays numbers; it does not validate them.",
+        "zh": "只读展示证据分级评测快照：覆盖率、E0–E4、NV 数、时效。只显示数字，不自行验证。"
+      },
+      "icon": "icons/dsh-plugin-lgd-trust.svg",
+      "author": "Xinghua Zhao",
+      "homepage": "https://github.com/LGD-Eval/dsh-plugin-lgd-trust",
+      "repository": { "url": "https://github.com/LGD-Eval/dsh-plugin-lgd-trust" },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1794185850,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/LGD-Eval/dsh-plugin-lgd-trust",
+            "commit": "bd3e54088e763b0af5298e04589ab5c2ccde8e48"
+          }
+        }
+      ]
+    }
+  ]
+}
