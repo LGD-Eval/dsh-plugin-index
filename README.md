@@ -20,8 +20,17 @@ Currently lists **1** entry: `dsh-plugin-lgd-trust` 0.2.1.
   (from the running 0.3.0-rc.1 install) → **VALID, format 1, plugins=1**.
 - Hosted over HTTPS via GitHub Pages; `index.json` and the relative icon
   both returned 200 with no redirect.
-- **Not yet installed from Discover**: no index source was added to the running
-  profile (that is a Profile/Settings write via the Discover UI).
+- Index source added to the running desktop profile's plugin-market config.
+- **Installed from this index in the current profile** (2026-12-18):
+  `plugin_market list_plugins` → `installation.status = installed`,
+  `installedVersion = 0.2.1`; `install_bundle(marketInstallTarget)` →
+  `application: applied`, `warnings: []`. The old `@local/lgd-trust` local link was
+  removed; `dsh-plugin-lgd-trust` is now a git-pinned dependency
+  (`git+https://github.com/LGD-Eval/dsh-plugin-lgd-trust.git#bd3e540…`).
+- Local GitHub connectivity measured ~6.5 s, above plugin-manager's default 5 s check;
+  the local profile sets `githubConnectionTimeoutMs` / `gitTransportTimeoutMs` = 60000.
+- This is a CLI/plugin_manager-driven install from the index target, not a click in
+  the Discover UI (the UI page itself was not screenshotted).
 
 ## Not listed yet (honest)
 
