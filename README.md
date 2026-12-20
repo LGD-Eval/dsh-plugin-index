@@ -5,32 +5,21 @@ Icons: https://lgd-eval.github.io/dsh-plugin-index/icons/
 
 Add it in DSH: **Plugins → Discover → Add index source →** paste the index URL.
 
-Currently lists **1** entry: `dsh-plugin-lgd-trust` 0.2.1.
+Currently lists **2** entries:
 
-- git source pinned to commit `bd3e54088e763b0af5298e04589ab5c2ccde8e48`
-  (public repo `LGD-Eval/dsh-plugin-lgd-trust`, release v0.2.1, 2026-11-09T00:57:30Z)
-- `marketInstallTarget`: `git+https://github.com/LGD-Eval/dsh-plugin-lgd-trust.git#bd3e54088e763b0af5298e04589ab5c2ccde8e48`
-- index `publishTimestamp` 1794185850 = the release time above
-- the tagged package.json has no `engines.dsh`; DSH then falls back to its peer
-  dependencies (none) — do not invent an `engines` claim.
+- `dsh-plugin-lgd-trust` 0.2.1 — pinned to `bd3e54088e763b0af5298e04589ab5c2ccde8e48` in `LGD-Eval/dsh-plugin-lgd-trust` (release v0.2.1, 2026-11-09T00:57:30Z).
+- `@synomosai/lgd-lab-dsh` 0.1.0 — pinned to `09ef95f177875da3c26a95d134f3d44854b144ca` in `SynomosAI/lgd-lab`, package directory `dsh-plugin` (release v0.1.0, 2026-12-20T04:40:29Z; `publishTimestamp` 1797741629).
+  - market install target: `git+https://github.com/SynomosAI/lgd-lab.git#09ef95f177875da3c26a95d134f3d44854b144ca&path:/dsh-plugin`
+  - homepage: https://synomosai.github.io/lgd-lab/
+  - prototype; not a certification. It needs `uvx` and network on first use because the MCP server is fetched from the LGD Lab main repo.
+  - neither package declares `engines.dsh`; do not invent an `engines` claim.
 
 ## Validation
 
-- Parsed locally with DSH's own `@deepseek-ai/dsh-plugin-market-index` `parseMarketIndex`
-  (from the running 0.3.0-rc.1 install) → **VALID, format 1, plugins=1**.
-- Hosted over HTTPS via GitHub Pages; `index.json` and the relative icon
-  both returned 200 with no redirect.
-- Index source added to the running desktop profile's plugin-market config.
-- **Installed from this index in the current profile** (2026-12-18):
-  `plugin_market list_plugins` → `installation.status = installed`,
-  `installedVersion = 0.2.1`; `install_bundle(marketInstallTarget)` →
-  `application: applied`, `warnings: []`. The old `@local/lgd-trust` local link was
-  removed; `dsh-plugin-lgd-trust` is now a git-pinned dependency
-  (`git+https://github.com/LGD-Eval/dsh-plugin-lgd-trust.git#bd3e540…`).
-- Local GitHub connectivity measured ~6.5 s, above plugin-manager's default 5 s check;
-  the local profile sets `githubConnectionTimeoutMs` / `gitTransportTimeoutMs` = 60000.
-- This is a CLI/plugin_manager-driven install from the index target, not a click in
-  the Discover UI (the UI page itself was not screenshotted).
+- Both entries are format 1: localized `title`/`description` are objects with `en`/`zh`.
+- The LGD Lab source is a git commit pin plus a package subdirectory (`path`), which DSH's market index supports.
+- Live hosted index: https://lgd-eval.github.io/dsh-plugin-index/index.json
+- The second entry was submitted for review on 2026-12-20; check the current file and DSH's own index parser after the index deploys.
 
 ## Not listed yet (honest)
 
@@ -41,4 +30,5 @@ they are not in this index. Add them after their source repos exist.
 ## Files
 
 - `index.json` — format 1 (localized title/description as objects with `en`/`zh`)
-- `icons/dsh-plugin-lgd-trust.svg` — from the pinned tag's `icon.svg` (349 bytes)
+- `icons/dsh-plugin-lgd-trust.svg` — from the pinned tag's `icon.svg`
+- `icons/dsh-plugin-lgd-lab.svg` — copied from the pinned LGD Lab commit's `dsh-plugin/icon.svg`
