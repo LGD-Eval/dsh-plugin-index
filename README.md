@@ -19,7 +19,7 @@ Currently lists **2** entries:
 - Both entries are format 1: localized `title`/`description` are objects with `en`/`zh`.
 - The LGD Lab source is a git commit pin plus a package subdirectory (`path`), which DSH's market index supports.
 - Live hosted index: https://lgd-eval.github.io/dsh-plugin-index/index.json
-- The second entry was submitted for review on 2026-12-20; check the current file and DSH's own index parser after the index deploys.
+- The second entry was merged in [PR #1](https://github.com/LGD-Eval/dsh-plugin-index/pull/1) on 2026-12-20 and is live at the index URL. A running Desktop `plugin_market` reader may still show its earlier one-entry listing until its cache refreshes; reload DSH before reporting it as visible in the UI.
 
 ## Not listed yet (honest)
 
